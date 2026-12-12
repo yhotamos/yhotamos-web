@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useSyncExternalStore, type CSSProperties } from "react";
+import React, { useLayoutEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 const subscribeToHydration = () => () => undefined;
 
-export function ProductBrowser({ items, className, categories, initialView = "simple", initialSort = "sort-popular", limit, linkTarget, themeStyle, emptyMessage }: {
+export function ProductBrowser({ items, className, categories, initialView = "simple", initialSort = "sort-popular", limit, linkTarget, themeStyle, emptyMessage, responsiveSizing = false }: {
   items?: Product[];
   className?: string;
   categories?: string[];
@@ -24,6 +24,7 @@ export function ProductBrowser({ items, className, categories, initialView = "si
   linkTarget?: "_blank";
   themeStyle?: CSSProperties;
   emptyMessage?: string;
+  responsiveSizing?: boolean;
 }) {
   const [view, setView] = useState<ProductView>(initialView);
   const [sort, setSort] = useState<ProductSort>(initialSort);
@@ -33,6 +34,17 @@ export function ProductBrowser({ items, className, categories, initialView = "si
   const filteredItems = filterProducts({ items, categories, sort });
   const visibleItems = filteredItems.slice(0, limit);
   const selectedView = productViewOptions.find((option) => option.value === view) ?? productViewOptions[0];
+  useLayoutEffect(() => {
+    if (!responsiveSizing || window.self === window.top) return;
+    if ("requestResize" in window && typeof window.requestResize === "function") {
+      try {
+        window.requestResize();
+      } catch (error) {
+        // file://など、サイズ共有が許可されない埋め込み元では従来表示を維持する
+        if (!(error instanceof DOMException && error.name === "NotAllowedError")) throw error;
+      }
+    }
+  }, [responsiveSizing, view, sort, visibleItems.length, hasHydrated]);
   let sortStyles = {
     text: "text-gray-500",
     button: "hover:text-black dark:hover:text-white",

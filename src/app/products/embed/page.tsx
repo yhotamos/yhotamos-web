@@ -7,6 +7,7 @@ import { getEmbedOptions, type EmbedSearchParams } from "./options";
 export const metadata: Metadata = {
   title: "Products Embed",
   robots: { index: false, follow: false },
+  other: { "responsive-embedded-sizing": "allow-origins=*" },
 };
 
 // 色や表示条件が異なる埋め込みでも、プロダクトの取得結果は共有する
@@ -17,9 +18,12 @@ export default async function ProductsEmbed({ searchParams }: { searchParams: Pr
   const items = await getEmbedProducts();
 
   return (
-    <main className="min-h-dvh text-sm" style={options.themeStyle}>
-      <h1 className="sr-only">Products</h1>
-      <ProductBrowser items={items} {...options} linkTarget="_blank" emptyMessage="該当するプロダクトはありません" />
-    </main>
+    <>
+      <style>{`body:has([data-products-embed]) { min-height: 0; background-color: ${options.themeStyle.backgroundColor}; }`}</style>
+      <main data-products-embed className="text-sm" style={options.themeStyle}>
+        <h1 className="sr-only">Products</h1>
+        <ProductBrowser items={items} {...options} linkTarget="_blank" emptyMessage="該当するプロダクトはありません" responsiveSizing />
+      </main>
+    </>
   );
 }
