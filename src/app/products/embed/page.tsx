@@ -7,7 +7,7 @@ import { getEmbedOptions, type EmbedSearchParams } from "./options";
 export const metadata: Metadata = {
   title: "Products Embed",
   robots: { index: false, follow: false },
-  other: { "responsive-embedded-sizing": "allow-origins=*" },
+  other: { "responsive-embedded-sizing": "allow-origins=* chrome-extension:" },
 };
 
 // 色や表示条件が異なる埋め込みでも、プロダクトの取得結果は共有する
