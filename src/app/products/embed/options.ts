@@ -16,6 +16,10 @@ function color(value: string | undefined, fallback: string) {
 export function getEmbedOptions(params: EmbedSearchParams) {
   const background = color(first(params.bg), "#ffffff");
   const foreground = color(first(params.color), "#171717");
+  let fontSize = Number(first(params.fontSize));
+  if (!Number.isFinite(fontSize) || fontSize <= 0) fontSize = 14;
+  fontSize = Math.min(24, Math.max(10, fontSize));
+  const baseFontSize = `${fontSize / 16}rem`;
   const view = first(params.view);
   const sort = first(params.sort);
   const initialSort = productSortOptions.find((option) => option.queryValue === sort)?.value ?? productSortOptions[0].value;
@@ -30,6 +34,13 @@ export function getEmbedOptions(params: EmbedSearchParams) {
   const themeStyle: CSSProperties & Record<`--${string}`, string> = {
     backgroundColor: background,
     color: foreground,
+    fontSize: baseFontSize,
+    "--text-xs": `calc(${baseFontSize} * 12 / 14)`,
+    "--text-sm": baseFontSize,
+    "--text-base": `calc(${baseFontSize} * 16 / 14)`,
+    "--text-lg": `calc(${baseFontSize} * 18 / 14)`,
+    "--text-xl": `calc(${baseFontSize} * 20 / 14)`,
+    "--spacing": `max(0.1875rem, calc(${baseFontSize} / 4))`,
     "--background": background,
     "--foreground": foreground,
     "--card": background,

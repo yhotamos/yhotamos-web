@@ -17,7 +17,7 @@ export default async function ProductsEmbed({ searchParams }: { searchParams: Pr
   const items = await getEmbedProducts();
 
   return (
-    <main className="min-h-dvh p-3 text-sm" style={options.themeStyle}>
+    <main className="min-h-dvh text-sm" style={options.themeStyle}>
       <h1 className="sr-only">Products</h1>
       <ProductBrowser items={items} {...options} linkTarget="_blank" emptyMessage="該当するプロダクトはありません" />
     </main>
