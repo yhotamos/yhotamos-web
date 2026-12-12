@@ -18,16 +18,17 @@ interface ProductGridProps extends ProductFilter {
   items: Product[];
   title?: string;
   expandable?: boolean;
+  linkTarget?: "_blank";
 }
 
-export function ProductGrid({ items, title, filter, sort, limit, expandable = false }: ProductGridProps) {
+export function ProductGrid({ items, title, filter, sort, limit, expandable = false, linkTarget }: ProductGridProps) {
   const filteredItems = filterProducts({ items, filter, sort, limit });
 
   return (
     <div className="w-full">
       {title && <h1 className="font-bold text-xl mb-3">{title}</h1>}
       {expandable && <ExpandableProducts items={filteredItems} />}
-      {!expandable && <ProductCards items={filteredItems} className="pb-5" />}
+      {!expandable && <ProductCards items={filteredItems} className="pb-5" linkTarget={linkTarget} />}
     </div>
   );
 }
@@ -63,21 +64,21 @@ function ExpandableProducts({ items }: { items: Product[] }) {
   );
 }
 
-function ProductCards({ items, visibility, className }: { items: Product[]; visibility?: readonly string[]; className?: string }) {
+function ProductCards({ items, visibility, className, linkTarget }: { items: Product[]; visibility?: readonly string[]; className?: string; linkTarget?: "_blank" }) {
   return (
     <ul className={cn("grid grid-cols-1 gap-3 px-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4", className)}>
       {items.map((item, index) => (
         <li key={item.repo_name} className={cn("min-w-0", visibility?.[index])}>
-          <ProductCard item={item} />
+          <ProductCard item={item} linkTarget={linkTarget} />
         </li>
       ))}
     </ul>
   );
 }
 
-function ProductCard({ item }: { item: Product }) {
+function ProductCard({ item, linkTarget }: { item: Product; linkTarget?: "_blank" }) {
   return (
-    <Link href={`/products/${item.repo_name}`} className="group block h-full overflow-hidden rounded-lg border hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2">
+    <Link href={`/products/${item.repo_name}`} target={linkTarget} rel={linkTarget && "noopener noreferrer"} prefetch={linkTarget ? false : undefined} className="group block h-full overflow-hidden rounded-lg border hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2">
       <div className="relative aspect-video w-full overflow-hidden">
         <Image
           src={item.thumbnail}

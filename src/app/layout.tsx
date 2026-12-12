@@ -8,6 +8,7 @@ import { ThemeProvider } from "next-themes";
 
 import { GoogleAnalytics } from "@/components/layout/googleAnalytics";
 import { GoogleAdsense } from "@/components/layout/googleAdsense";
+import { SiteChrome } from "@/components/layout/site-chrome";
 
 export const metadata: Metadata = {
   title: {
@@ -26,11 +27,13 @@ export default function RootLayout({
     <html lang="ja" suppressHydrationWarning data-scroll-behavior="smooth">
       <body className={`bg-secondary dark:bg-background md:text-lg ${notosansjp.variable} ${geistSans.variable} ${geistMono.variable} min-h-screen antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <GoogleAnalytics />
-          <GoogleAdsense />
-          <Header />
+          <SiteChrome>
+            <GoogleAnalytics />
+            <GoogleAdsense />
+            <Header />
+          </SiteChrome>
           {children}
-          <Footer />
+          <SiteChrome><Footer /></SiteChrome>
         </ThemeProvider>
       </body>
     </html>
